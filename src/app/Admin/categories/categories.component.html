@@ -1,0 +1,94 @@
+<div class="container">
+  <button class="maincategory" mat-raised-button color="primary" (click)="openDialog()">Add Category</button>
+  <div class="content">
+    <h2>Categories List</h2>
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 table">
+      
+      <!-- Sl. No Column -->
+      <ng-container matColumnDef="categoryId">
+        <th mat-header-cell *matHeaderCellDef>Sl no:</th>
+        <td mat-cell *matCellDef="let category; let i = index">
+          {{ i + 1 + paginator.pageIndex * paginator.pageSize }}
+        </td>
+      </ng-container>
+
+      <!-- Category Name Column (Main Categories Clickable) -->
+      <ng-container matColumnDef="categoryName">
+        <th mat-header-cell *matHeaderCellDef>Category Name</th>
+        <td mat-cell *matCellDef="let category">
+          <span class="clickable" (click)="openEditDialog(category)">
+            {{ category.categoryName }}
+          </span>
+          <button class="btn" mat-icon-button color="primary" (click)="openSubCategoryDialog(category)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Subcategory Columns (Four Levels) -->
+      <ng-container matColumnDef="subCategory1">
+        <th mat-header-cell *matHeaderCellDef>Sub Categories</th>
+        <td mat-cell *matCellDef="let category">
+          <ng-container *ngIf="category.subCategories && category.subCategories.length > 0">
+            <div class="sub-category-container">
+              <ng-container *ngFor="let subCategory1 of category.subCategories">
+                <span class="clickable" (click)="openEditDialog(subCategory1)">
+                  {{ subCategory1.categoryName }}
+                </span>
+                <button class="btn" mat-icon-button color="primary" (click)="openSubCategoryDialog(subCategory1)">
+                  <mat-icon>add</mat-icon>
+                </button>
+
+                <!-- Level 2 Subcategory -->
+                <ng-container *ngIf="subCategory1.subCategories && subCategory1.subCategories.length > 0">
+                  <div class="sub-category-container2">
+                    <ng-container *ngFor="let subCategory2 of subCategory1.subCategories">
+                      <span class="clickable" (click)="openEditDialog(subCategory2)">
+                        {{ subCategory2.categoryName }}
+                      </span>
+                      <button class="btn" mat-icon-button color="primary" (click)="openSubCategoryDialog(subCategory2)">
+                        <mat-icon>add</mat-icon>
+                      </button>
+
+                      <!-- Level 3 Subcategory -->
+                      <ng-container *ngIf="subCategory2.subCategories && subCategory2.subCategories.length > 0">
+                        <div class="sub-category-container3">
+                          <ng-container *ngFor="let subCategory3 of subCategory2.subCategories">
+                            <span class="clickable" (click)="openEditDialog(subCategory3)">
+                              {{ subCategory3.categoryName }}
+                            </span>
+                            <button class="btn" mat-icon-button color="primary" (click)="openSubCategoryDialog(subCategory3)">
+                              <mat-icon>add</mat-icon>
+                            </button>
+
+                            <!-- Level 4 Subcategory -->
+                            <ng-container *ngIf="subCategory3.subCategories && subCategory3.subCategories.length > 0">
+                              <div class="sub-category-container4">
+                                <ng-container *ngFor="let subCategory4 of subCategory3.subCategories">
+                                  <span class="clickable" (click)="openEditDialog(subCategory4)">
+                                    {{ subCategory4.categoryName }}
+                                  </span>
+                                  <button class="btn" mat-icon-button color="primary" (click)="openSubCategoryDialog(subCategory4)">
+                                    <mat-icon>add</mat-icon>
+                                  </button>
+                                </ng-container>
+                              </div>
+                            </ng-container>
+                          </ng-container>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </div>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <mat-paginator #paginator [pageSizeOptions]="[5, 10, 20]" class="paginator"></mat-paginator>
+  </div>
+</div>

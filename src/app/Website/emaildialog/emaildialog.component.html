@@ -1,0 +1,8 @@
+<div class="container">
+  <div class="sym" (click)="closeForm()">&#x2715;</div>
+  <mat-form-field class="no-border">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="email">
+  </mat-form-field>
+  <button class="btn" mat-flat-button color="primary" (click)="updateEmail()">Update</button>
+</div>

@@ -1,0 +1,56 @@
+.containe {
+    border: 1px solid lightgray;
+    width: 700px;
+    padding: 25px;
+    font-size: 15px;
+    background: #fff;
+    padding: 25px 20px;
+    border-radius: 5px;
+    border-bottom: 2px solid white;
+    margin-top: 55px;
+}
+/* 
+@media (max-width: 1200px) {
+    .container {
+        margin-left: 10%;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        margin-left: 8%;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin-left: 5%;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        margin-left: 2%;
+    }
+} */
+.form-control {
+    /* height: 50px;  */
+    font-size: 15px;
+    width: 100%;
+    padding: 10px 20px;
+    height: 52px;
+    color: #333;
+    border: none;
+    background-color: #f3f3f3;
+    font-weight: 100;
+    border-radius: 5px;
+    text-transform: capitalize;
+    border-left: 2px solid #b4b7bd;
+    transition: all 0.4s;
+}
+
+textarea.form-control {
+    width: 100%; 
+    max-width: 700px; 
+    height: 130px;
+}

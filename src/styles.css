@@ -1,0 +1,48 @@
+
+@import "~bootstrap/dist/css/bootstrap.css";
+
+/* Define CSS variables */
+:root {
+  --background-color: #255492; 
+ 
+  --bg-color: #f0f0f0;
+    --container-bg-color: #ffffff;
+    --text-color: #333333;
+    --input-border-color: #cccccc;
+    --input-focus-color: #007bff;
+    --primary-color: #007bff;
+    --primary-hover-color: #0056b3;
+    --button-disabled-color: #cccccc;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  color: var(--text-color); /* Apply text color */
+}
+.mat-drawer-container {
+  position: relative;
+  z-index: 1;
+  color: var(--mat-sidenav-content-text-color);
+  background-color: white !important;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .col-md-4 {
+      flex: 0 0 auto;
+      width: 43.333333% !important;
+  }
+}
+
+.mat-badge-content {
+  background-color:rgb(187, 92, 119) ;
+}
+
+.mat-mdc-form-field-focus-overlay {
+  background-color: white !important; 
+}

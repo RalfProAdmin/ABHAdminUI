@@ -1,0 +1,71 @@
+.address-card {
+  margin-bottom: 10px; 
+  padding: 15px 15px; 
+  border-radius: 15px; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  transition: box-shadow 0.3s ease; 
+  margin-top: 20px;
+  
+}
+.container {
+  padding-left: 160px;
+  padding-top: 20px;
+}
+
+
+
+.ad-card{
+    margin-right: 150px;
+}
+
+.address-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+}
+
+
+.edit-icon {
+  position: absolute;
+  top: 10px;
+  right: 25px;
+ 
+}
+
+button{
+  font-size:medium;
+}
+
+.addaddress{
+  background-color: var(--background-color);
+  color:  var(--container-bg-color);
+  font-family: 'Helvetica Neue', sans-serif;
+  
+}
+
+.deliverydetails{
+  margin-top: -7px;
+}
+.fullName{
+  margin-bottom: 7px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap; /* Wrap items to prevent overflow */
+  margin: 0; /* Remove any margins to prevent overflow */
+  padding: 0; /* Remove any padding to prevent overflow */
+}
+
+.col-md-4 {
+  box-sizing: border-box; /* Ensures padding is included in width */
+  padding: 10px;
+  flex: 0 0 33.3333%; /* Ensures columns fit within the row */
+  max-width: 33.3333%; /* Prevent columns from exceeding 1/3rd of the row */
+}
+
+.address-drawer-content {
+  position: fixed;
+  top: 0;
+  left: 2%;  
+  width: 100%; 
+
+}

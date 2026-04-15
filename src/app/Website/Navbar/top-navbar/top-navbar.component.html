@@ -1,0 +1,47 @@
+<div class="top-navbar">
+  <div class="left-menu-icon" (click)="toggleSidebar()">
+      <i class="material-icons">menu</i> <!-- Hamburger menu icon -->
+  </div>
+
+  <div class="ekart-title">
+      <span class="brand-logo" (click)="ekart()">Ekart</span>
+  </div>
+
+  <ng-container *ngIf="authService.isLoggedIn()">
+      <div class="profile-container" [matMenuTriggerFor]="profileMenu">
+          <mat-icon matTooltip="Profile" fontIcon="account_circle" class="profile-icon"></mat-icon>
+          <span class="profile-name">{{ firstName }}</span>
+          <mat-icon class="arrow-icon profile-arrow">expand_more</mat-icon>
+      </div>
+  </ng-container>
+  <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item routerLink="/Myaccount">My Account</button>
+      <button mat-menu-item routerLink="/ViewOrders">My Orders</button>
+      <button mat-menu-item (click)="logout()">Logout</button>
+  </mat-menu>
+  <ng-container *ngIf="authService.isLoggedIn(); else showLogin"></ng-container>
+  <ng-template #showLogin>
+      <button class="login-button" type="button" mat-button (click)="login()">Login</button>
+  </ng-template>
+</div>
+
+<!-- Left Sidebar (hidden by default on mobile) -->
+<div class="sidebar" [ngClass]="{'open': isSidebarOpen}">
+  <div class="sidebar-content">
+      <button (click)="toggleSidebar()" class="close-btn">X</button>
+      <mat-nav-list>
+          <a mat-list-item routerLink="/home">Home</a>
+          <a mat-list-item routerLink="/products">Products</a>
+          <a mat-list-item routerLink="/about">About Us</a>
+          <a mat-list-item routerLink="/contact">Contact</a>
+          <a mat-list-item routerLink="/Profiledetails">My Account</a>
+          <a mat-list-item routerLink="/ViewOrders">My Orders</a>
+          <button mat-list-item (click)="logout()">Logout</button>
+      </mat-nav-list>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+  <!-- Main content goes here -->
+</div>

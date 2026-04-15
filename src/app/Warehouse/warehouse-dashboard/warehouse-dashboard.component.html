@@ -1,0 +1,32 @@
+<div class="dashboard-container container">
+    <h1>Dashboard</h1>
+  
+      
+  
+    <!-- Display Products -->
+    <div class="section">
+        <h2>Products</h2>
+        <table class="table">
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Image</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td>{{ product.productId }}</td>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.description }}</td>
+            <td>${{ product.price }}</td>
+            <td>
+              <img [src]="product.imageUrl" alt="{{ product.productName }}" class="product-image">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

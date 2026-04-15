@@ -1,0 +1,47 @@
+<div class="container mt-3">
+    <!-- Search Box -->
+    <div class="search-container mb-3">
+      <input 
+        type="text" 
+        class="form-control" 
+        placeholder="Search product..." 
+        [(ngModel)]="searchText"
+        (input)="filterProducts()"
+      />
+    </div>
+  
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered custom-table">
+        <thead class="table-dark">
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Top Selling</th>
+            <th>Trending</th>
+            <th>Recently Added</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of filteredProducts">
+            <td>{{ product.productId }}</td>
+            <td>{{ product.productName }}</td>
+            <td class="text-center">
+              <input type="checkbox" [(ngModel)]="product.topSelling" class="form-check-input">
+            </td>
+            <td class="text-center">
+              <input type="checkbox" [(ngModel)]="product.trendingProduct" class="form-check-input">
+            </td>
+            <td class="text-center">
+              <input type="checkbox" [(ngModel)]="product.recentlyAdded" class="form-check-input">
+            </td>
+            <td class="text-center">
+              <button (click)="updateStatus(product)" class="btn btn-success btn-sm">
+                <i class="fa fa-save"></i> Update
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

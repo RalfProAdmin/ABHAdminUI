@@ -1,0 +1,73 @@
+<div class="container">
+  <h1>Cancelled Orders</h1>
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 table">
+    <ng-container matColumnDef="Index">
+      <th mat-header-cell *matHeaderCellDef> # </th>
+      <td mat-cell *matCellDef="let order; let i = index"> {{ i + 1 }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="OrderId">
+      <th mat-header-cell *matHeaderCellDef> Order ID </th>
+      <td mat-cell *matCellDef="let order"> {{ order.orderId}} </td>
+    </ng-container>
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef> Date </th>
+      <td mat-cell *matCellDef="let order">{{ order.created_at | date: 'dd MMM yyyy hh:mm:a' }}</td>
+    </ng-container>
+
+  
+    <ng-container matColumnDef="amount">
+      <th mat-header-cell *matHeaderCellDef> Amount </th>
+      <td mat-cell *matCellDef="let order"> {{ order.amount }} </td>
+    </ng-container>
+    <ng-container matColumnDef="PaymentStatus">
+      <th mat-header-cell *matHeaderCellDef> Payment Status </th>
+      <td mat-cell *matCellDef="let order"> {{ order.paymentstatus }} </td>
+    </ng-container>
+    <ng-container matColumnDef="PaymentMethod">
+      <th mat-header-cell *matHeaderCellDef> Payment Method </th>
+      <td mat-cell *matCellDef="let order"> {{ order.paymentMethod }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="Option">
+  <th mat-header-cell *matHeaderCellDef> Option </th>
+  <td mat-cell *matCellDef="let order">
+    <a (click)="viewOrderrefoundDetails(order.orderId)">
+      <i class="ri-eye-line"></i>
+    </a>
+  </td>
+</ng-container>
+<ng-container matColumnDef="UpdateStatus">
+  <th mat-header-cell *matHeaderCellDef> Update Status </th>
+  <td mat-cell *matCellDef="let order">
+    <mat-form-field appearance="outline" style="width: 150px;">
+      <mat-select [value]="order.refund.status" (selectionChange)="updateStatus(order, $event.value)">
+        <mat-option value="Pending">Pending</mat-option>
+        <mat-option value="Success">Processing</mat-option>
+        <mat-option value="Refunded">Refunded</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<!-- 
+
+    <ng-container matColumnDef="AddDeliveryDetails">
+      <th mat-header-cell *matHeaderCellDef> Add Delivery Details </th>
+      <td mat-cell *matCellDef="let order">
+        <button mat-button color="primary" (click)="openDeliveryDialog(order)">ADD</button>
+      </td>
+      
+         
+    </ng-container> -->
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  <mat-paginator [length]="totalOrders"
+                 [pageSize]="pageSize"
+                 [pageIndex]="pageIndex"
+                 [pageSizeOptions]="[3,5, 10, 25]"
+                 (page)="onPageChange($event)">
+  </mat-paginator>
+</div>

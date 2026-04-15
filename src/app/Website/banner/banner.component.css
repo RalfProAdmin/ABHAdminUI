@@ -1,0 +1,64 @@
+.full-banner-container {
+  width: 100%;
+  margin-top: 80px;
+  display: flex;
+  justify-content: center;
+}
+
+.banner-wrapper {
+  width: 100%;
+  max-width: 1350px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.banner-wrapper img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+.carousel-indicators button {
+  background-color: rgba(140, 225, 220, 0.5);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+
+.carousel-indicators .active {
+  background-color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .full-banner-container {
+    margin-top: 60px;
+  }
+
+  .banner-wrapper {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-wrapper {
+    border-radius: 8px;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 10%;
+  }
+}

@@ -1,0 +1,76 @@
+<app-banner [banners]="banner"></app-banner>
+
+<div class="container">
+  <div class="row mt-3">
+    <!-- Categories Sidebar -->
+    <!-- <div class="col-md-3">
+      <app-categories-menu></app-categories-menu>
+    </div> -->
+
+    <!-- Products Section -->
+    <div>
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h1>Product List</h1>
+          <div class="sort">
+            <label for="sortOptions">Sort by :</label>
+            <select id="sortOptions" [(ngModel)]="selectedSortOption" (change)="sortProducts()">
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="row">
+            <ng-container *ngIf="filteredProductsList && filteredProductsList.length > 0; else noProducts">
+              <ng-container *ngFor="let categoryKey of (filteredProductsByCategory | keyvalue)">
+                <ng-container
+                  *ngIf="filteredProductsByCategory[categoryKey.key] && filteredProductsByCategory[categoryKey.key].length > 0">
+                  <div class="col-md-12">
+                    <h4 class="category-title">{{ categoryKey.key }}</h4>
+                    <div class="fordwardIcons">
+                      <mat-icon>fast_rewind</mat-icon>
+                      <mat-icon>fast_forward</mat-icon>
+                      <h3>{{filteredProductsByCategory[categoryKey.key].length}}</h3>
+                    </div>
+                    <div class="row">
+                      <ng-container *ngFor="let product of filteredProductsByCategory[categoryKey.key]">
+                        <div class="col-md-2 col-sm-6">
+                          <div class="shop-column">
+                            <img class="img-responsive" [src]="product.imageUrl" alt="Product Image"
+                              (click)="navigateToProductDetails(product)" style="cursor: pointer;">
+                            <div class="shop-column-head">
+                              <h5 (click)="navigateToProductDetails(product)" style="cursor: pointer;">
+                                {{ product.productName }}
+                              </h5>
+                              <span class="shop-price">
+                                {{ product.price | currency:'INR':'symbol':'1.2-2' }}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                      </ng-container>
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noProducts>
+  <div class="text-center">
+    <p>No products available</p>
+  </div>
+</ng-template>
+
+
+<app-footer></app-footer>

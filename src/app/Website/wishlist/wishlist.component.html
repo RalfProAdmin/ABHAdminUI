@@ -1,0 +1,58 @@
+<div class="container">
+  <div class="row mt-3">
+    <div class="col-md-12">
+
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h1>My Wishlist</h1>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <ng-container *ngIf="wishlistItems.length > 0; else noWishlistItems">
+            <div class="col-md-12">
+              <div class="card card-design mb-3">
+                <div class="card-body">
+                  <div class="row">
+                    <ng-container *ngFor="let product of wishlistItems">
+                      <div class="col-md-12">
+                        <div class="wishlist-item d-flex align-items-center mb-3">
+                          <div class="product-image-container" (click)="navigateToProductDetails(product)">
+                            <img class="card-img-top prod-img" [src]="product.imageUrl" alt="Product Image">
+                          </div>
+                          <div class="product-details d-flex justify-content-between align-items-center flex-grow-1">
+                            <div class="product-info">
+                              <h3 class="card-title" [title]="product.productName"
+                                (click)="navigateToProductDetails(product)">
+                                {{ product.productName }}
+                              </h3>
+                              <h4 class="cost-title">Price:{{ product.price | currency:'INR':'symbol':'1.2-2' }}</h4>
+                            </div>
+                            <div class="product-actions">
+                              <button class="addtocart" mat-raised-button (click)="addToCart(product)">
+                                <mat-icon>add_shopping_cart</mat-icon>
+                                Move to Cart
+                              </button>
+                              <button class="remove-wishlist" mat-raised-button (click)="removeFromWishlist(product)">
+                                <mat-icon>delete_outline</mat-icon>
+                                Remove from Wishlist
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #noWishlistItems>
+            <div class="col-md-12 text-center">
+              <h4 class="text-secondary my-5">No items in your wishlist.</h4>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

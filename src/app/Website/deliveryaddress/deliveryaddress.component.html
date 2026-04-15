@@ -1,0 +1,43 @@
+<ng-container *ngIf="!showAddressForm && !showEditForm">
+  <div >
+    <div class="row">
+      <div class="col-md-4" *ngFor="let address of addresses">
+        <mat-card class="mat-elevation-z4 address-card">
+          <mat-card-header>
+            <mat-card-title class="fullName">{{ address.fullName }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="ad-card">
+             <p >{{ address.houseNo }},{{address.areaDetails}},{{ address.landmark }}</p>
+            <p class="deliverydetails">{{ address.city }}, {{ address.state }} - {{ address.pinCode }}</p>
+            <p class="deliverydetails">Mobile: {{ address.mobileNumber }}</p>
+            <p class="deliverydetails">TypeOfAddress: {{ address.typeOfAddress }}</p>
+          </mat-card-content>
+          <div class="edit-icon">
+            <button mat-icon-button color="primary" (click)="editAddress(address.addId)">
+              Edit
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteAddress(address.addId)">
+              Delete
+            </button>
+          </div>
+        </mat-card>
+      </div>
+    </div>
+    <hr>
+    <div class="row justify-content-center">
+      <div class="col-md-4 text-center">
+        <button mat-raised-button class="addaddress" [class.selected]="selectedMenuItem === 'addaddress'" (click)="showADDAddress()">Add Address</button>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<mat-drawer-content [ngClass]="{'address-drawer-content': showAddressForm || showEditForm}">
+  <ng-container *ngIf="showAddressForm">
+    <app-edit-address (addressUpdated)="onAddressUpdated($event)"></app-edit-address>
+  </ng-container>
+
+  <ng-container *ngIf="showEditForm">
+    <app-edit-address [data]="selectedAddress" (addressUpdated)="onAddressUpdated($event)"></app-edit-address>
+  </ng-container>
+</mat-drawer-content>

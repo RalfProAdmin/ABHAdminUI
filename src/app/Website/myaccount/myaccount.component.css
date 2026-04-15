@@ -1,0 +1,76 @@
+.example-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 110px;
+}
+
+.head-settings {
+  font-size: 20px; /* Increased font size for the heading */
+  margin: 16px 0 8px 16px; /* Adjusted margin */
+  color: #444; /* Darker text color for the heading */
+  margin-bottom: 15px;
+}
+
+.sett-icons {
+  display: flex;
+  align-items: center;
+}
+
+.sett-icons mat-icon {
+  margin-right: 8px;
+}
+
+.menu-text{
+  font-size: 1em;
+}
+.submenu-text {
+  margin-left: 50px;
+  margin-bottom: 8px; /* Reduced bottom margin */
+  font-size: 14px; /* Font size adjustment */
+  color: #555; /* Slightly darker text color */
+}
+
+.mat-drawer {
+  width: 250px;
+  padding-top: 70px;
+}
+
+.drawer-content {
+  padding: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mat-drawer {
+    width: 200px;
+  }
+
+  .menu-text, .submenu-text {
+    font-size: 0.9em;
+  }
+
+  .head-settings {
+    padding: 12px;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 576px) {
+  .mat-drawer {
+    width: 150px;
+  }
+
+  .menu-text, .submenu-text {
+    font-size: 0.8em;
+  }
+
+  .head-settings {
+    padding: 8px;
+    font-size: 0.9em;
+  }
+
+  .sett-icons mat-icon {
+    margin-right: 4px;
+  }
+}

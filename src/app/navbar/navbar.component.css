@@ -1,0 +1,257 @@
+/* Basic styling for the navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  background-color: var(--background-color);
+  color: white;
+  height: 64px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.brand-logo {
+  height: 32px;
+  cursor: pointer;
+  margin-right: 25px;
+  margin-left: 10px;
+}
+
+.left-content {
+  display: flex;
+  align-items: center;
+}
+
+.right-content {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.menu-button {
+  position: relative;
+  margin-right: 19px;
+  color: white;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+span{
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.menu-content {
+  display: flex;
+  align-items: center;
+  margin-left: 60px;
+  font-size: medium;
+}
+
+.arrow-icon {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.arrow-up {
+  transform: rotate(180deg);
+}
+
+.arrow-down {
+  transform: rotate(0deg);
+}
+
+/* Search bar styling */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 4px;
+  margin-left: 20px;
+  padding: 2px 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 300px;
+  outline: none;
+}
+
+.search-button {
+  color: #3f51b5;
+}
+
+/* Login and cart buttons */
+.login-button {
+  margin-left: 20px;
+  font-family: 'Helvetica Neue', sans-serif;
+  border: 1px solid white;
+  padding: 5px 15px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: white;
+  color: #3f51b5;
+}
+
+.cart-icon {
+  margin-right: 10px;
+  font-weight: lighter;
+}
+
+.profile-container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.profile-icon {
+  margin-right: 5px;
+}
+
+.profile-name {
+  color: white;
+  margin-right: 2px;
+  font-weight: lighter;
+  font-size: 1.1rem;
+}
+
+.profile-arrow {
+  color: white;
+  margin-left: 5px;
+}
+
+/* Category-related styles */
+.categories-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  /* background-color: rgb(55, 53, 53); */
+  background-color: white;
+  /* color: white; */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  /* padding-bottom: 80px; */
+  width: 250px;
+  z-index: 1000;
+}
+
+.categories-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-item, .subcategory-item, .sub-subcategory-item {
+  padding: 2px 0px 2px 7px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  /* border-bottom: 1px solid #ddd; */
+}
+
+.category-item a {
+  text-decoration: none;
+  color: grey;
+  width: 100%;
+}
+.category-item:hover {
+  background-color: #CCE0FF !important;
+  color: #0C66E4 !important;
+  border: 1px solid #0C66E4;
+}
+
+.category-item a:hover{
+  color: #0C66E4 !important;
+}
+ .subcategory-item a, .sub-subcategory-item a {
+  text-decoration: none;
+  width: 100%;
+}
+.subcategory-item a {
+  color: white !important;
+}
+.subcategories-list {
+  position: absolute;
+  left: 250px; /* Adjust as necessary */
+  top: 0;
+  /* background-color: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); */
+  background-color: #CCE0FF;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  /* padding-bottom: 80px; */
+  width: 250px;
+  z-index: 1001;
+}
+.subcategories-list a{  
+  color: #0C66E4 !important;
+}
+
+.sub-subcategories-list {
+  position: absolute;
+  left: 250px; /* Adjust as necessary */
+  top: 0;
+  background-color: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  /* padding-bottom: 80px; */
+  width: 250px;
+  z-index: 1001;
+}
+
+.subcategories-list a:hover {
+  background-color: white ;
+  color: grey !important;
+  border: 1px solid grey;
+}
+
+/* Add a delay for hiding the dropdowns */
+.categories-dropdown,
+.subcategories-list,
+.sub-subcategories-list {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.categories-dropdown.show,
+.subcategories-list.show,
+.sub-subcategories-list.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Ensure that the main-nav is hidden on mobile screens */
+@media (max-width: 768px) {
+  .main-nav {
+    display: none;
+  }
+}
+
+/* Add styles for app-top-navbar and app-bottom-navbar */
+@media (max-width: 768px) {
+  app-top-navbar, app-bottom-navbar {
+    display: block;
+  }
+}
+

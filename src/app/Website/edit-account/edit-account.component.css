@@ -1,0 +1,96 @@
+/* General Styles for the Input Container */
+.input-container {
+  position: relative;
+  margin-bottom: 20px; /* Added margin-bottom for spacing between inputs */
+}
+
+/* Demo Container */
+#demo {
+  padding-top: 30px;
+  width: 100%; /* Ensure it takes full width */
+  max-width: 600px; /* Limit width on larger screens */
+  margin: 0 auto; /* Center the container */
+}
+
+/* Input fields */
+input[type="text"] {
+  width: 100%; /* Make inputs take full width of the parent container */
+  height: 40px;
+  padding: 10px;
+  box-sizing: border-box; /* Include padding in the width */
+}
+
+/* Checkbox Styling */
+input[type="checkbox"] {
+  width: 20px;
+  margin-right: 10px;
+}
+
+/* Edit Icon */
+.edit-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+}
+
+/* Hover effect for Edit Icon */
+.edit-icon:hover {
+  color: #333;
+}
+
+/* Editable Input Box Styling */
+.input-container div {
+  border: 1px solid #ccc;
+  padding: 5px;
+  margin: 0; /* Remove extra margin */
+  width: 100%; /* Make the div take full width */
+  border-radius: 4px;
+  min-height: 30px;
+  box-sizing: border-box;
+}
+
+/* Responsive Adjustments for smaller screens */
+@media (max-width: 768px) {
+  /* Input field and container styling */
+  .input-container {
+    width: 100%;
+    margin-bottom: 20px; /* Spacing between inputs */
+  }
+
+  /* Remove fixed width, make it responsive */
+  input[type="text"] {
+    width: 100%; /* Input fields take the full container width */
+  }
+
+  /* Edit icon adjustment */
+  .edit-icon {
+    right: 5px; /* Ensure it doesn't overflow the container */
+    font-size: 18px;
+  }
+
+  /* Checkbox Styling */
+  input[type="checkbox"] {
+    width: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Adjust input field size for smaller mobile screens */
+  input[type="text"] {
+    height: 35px;
+    font-size: 14px;
+  }
+
+  /* Edit Icon Adjustment */
+  .edit-icon {
+    font-size: 16px;
+  }
+
+  /* Checkbox Styling */
+  input[type="checkbox"] {
+    width: 18px;
+  }
+}

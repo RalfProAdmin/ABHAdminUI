@@ -1,0 +1,153 @@
+body {
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 1200px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  font-size: 15px;
+}
+
+.maincategory{
+  font-size: 15px;
+  margin-left: 20px;
+}
+
+.add-category-btn {
+  margin-bottom: 10px;
+  font-size: 6px;
+}
+
+.content {
+  padding: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mat-header-cell {
+  background-color: #007bff;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 12px 15px;
+}
+
+.mat-cell {
+  padding: 12px 15px;
+}
+
+td {
+  background-color: #ffffff;
+  color: #333;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sub-category-container {
+  margin-left: 5px;
+  margin-top: 0px;
+  color: #007bff;
+}
+
+.sub-category-container1 {
+  margin-left: 15px; 
+  margin-top: -20px;
+  color: #0a5c36;
+  
+}
+
+.sub-category-container2 {
+  margin-left: 25px; 
+  margin-top: -20px;
+  color: #0d767a;
+  
+}
+
+.sub-category-container3 {
+  margin-left: 35px; 
+  margin-top: -20px;
+  
+}
+
+.nested-sub-category-container {
+  margin-left: 20px;
+}
+
+.sub-category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0px;
+}
+
+.add-subcategory-btn {
+  margin-left: 1px;
+  font-size: 6px;
+}
+
+/* .mat-icon-button {
+  color: #007bff;
+} */
+
+.mat-icon-button:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.clickable {
+  cursor: pointer;
+  /* color: #007bff; */
+  text-decoration: none;
+}
+
+.clickable:hover {
+  text-decoration: underline;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #333;
+}
+
+.mat-paginator {
+  margin: 20px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+/* Add any additional styling if needed */
+
+.sub-category-container,
+.sub-category-container1,
+.sub-category-container2,
+.sub-category-container3 {
+  transition: all 0.3s ease;
+}
+
+.btn {
+  font-size: 15px;
+  margin-left: 5px;
+}
+
+.mat-icon-button {
+  font-size: 18px;
+}

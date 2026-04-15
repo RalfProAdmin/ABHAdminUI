@@ -1,0 +1,142 @@
+<div class="orders-container">
+  <h2>Your Orders</h2>
+
+  <div *ngIf="currentOrders.length === 0">No current orders</div>
+  <div class="order-details" *ngFor="let order of currentOrders">
+    <!-- Existing order card and details code here -->
+    <div class="order-card">
+      <div class="order-header">
+        <p class="order-id">Order ID: {{ order.orderId }}</p>
+        <div class="order-images">
+          <img *ngFor="let img of splitImages(order.imageurl)" [src]="img" alt="Product Image" class="order-image">
+        </div>
+        <div class="product-details">
+          <ng-container *ngFor="let product of order.products">
+            <p class="product-name">{{ product.productName }}</p>
+            <p class="product-qty">Quantity: {{ product.quantity }}</p>
+          </ng-container>
+        </div>
+        <div class="total-price">
+          <p>Total Price: {{ order.price | currency:'INR':'symbol':'1.2-2' }}</p>
+        </div>
+        <div class="view">
+          <button class="view" mat-raised-button (click)="toggleOrderDetails(order)">View</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="order.showDetails" class="order-details-expanded">
+      <!-- Order details expanded content here -->
+      <div class="status-flow">
+        <div class="step" [ngClass]="{'active': order.orderStatus === 'Placed' || isAfterStatus('Placed', order.orderStatus)}">
+          <div class="circle"></div>
+          <div class="label">Order Placed</div>
+        </div>
+        <div class="step" [ngClass]="{'active': isAfterStatus('Placed', order.orderStatus) && (order.orderStatus === 'shipped' || isAfterStatus('shipped', order.orderStatus))}">
+          <div class="circle"></div>
+          <div class="label">Shipped</div>
+        </div>
+        <div class="step" [ngClass]="{'active': isAfterStatus('shipped', order.orderStatus) && (order.orderStatus === 'out for delivery' || isAfterStatus('out for delivery', order.orderStatus))}">
+          <div class="circle"></div>
+          <div class="label">Out for Delivery</div>
+        </div>
+        <div class="step" [ngClass]="{'active': isAfterStatus('out for delivery', order.orderStatus) && order.orderStatus === 'Delivered'}">
+          <div class="circle"></div>
+          <div class="label">Delivered</div>
+        </div>
+      </div>
+      <div class="order-details-content">
+        <div class="delivery-address">
+          <ul>
+            <h4>Shipping Address:</h4>
+            <p class="deliverydetails">{{ order.fullName }}</p>
+            <p class="deliverydetails">{{ order.houseNo }}, {{ order.areaDetails }},
+              {{ order.city }}, {{ order.state }}, {{ order.pinCode }}</p>
+            <p class="deliverydetails">Mobile Number : {{ order.mobileNumber }}</p>
+          </ul>
+        </div>
+        <div>
+          <p class="payment">Status: {{ order.orderStatus}}</p>
+          <p class="payments">Mode of Payment: {{ order.paymentMethod }}</p>
+        </div>
+        <div>
+          <p class="rating"><i class="fas fa-star"></i> Rate & Review Product</p>
+          <p class="rating"><i class="fa-solid fa-download"></i> Download Invoice</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="view-past-orders">
+    <span class="line"></span>
+    <button mat-raised-button (click)="togglePastOrders()">
+      {{ showPastOrders ? 'Hide Past Orders' : 'View Past Orders' }}
+    </button>
+    <span class="line"></span>
+  </h3>
+  <div *ngIf="showPastOrders">
+    <div *ngIf="pastOrders.length === 0">No past orders</div>
+    <div class="order-details" *ngFor="let order of pastOrders">
+      <!-- Existing order card and details code here, similar to current orders -->
+      <div class="order-card">
+        <div class="order-header">
+          <p class="order-id">Order ID: {{ order.orderId }}</p>
+          <div class="order-images">
+            <img *ngFor="let img of splitImages(order.imageurl)" [src]="img" alt="Product Image" class="order-image">
+          </div>
+          <div class="product-details">
+            <ng-container *ngFor="let product of order.products">
+              <p class="product-name">{{ product.productName }}</p>
+              <p class="product-qty">Quantity: {{ product.quantity }}</p>
+            </ng-container>
+          </div>
+          <div class="total-price">
+            <p>Total Price: {{ order.price | currency:'INR':'symbol':'1.2-2' }}</p>
+          </div>
+          <div class="view">
+            <button class="view" mat-raised-button (click)="toggleOrderDetails(order)">View</button>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="order.showDetails" class="order-details-expanded">
+        <!-- Order details expanded content here, similar to current orders -->
+        <div class="status-flow">
+          <div class="step" [ngClass]="{'active': order.orderStatus === 'Placed' || isAfterStatus('Placed', order.orderStatus)}">
+            <div class="circle"></div>
+            <div class="label">Order Placed</div>
+          </div>
+          <div class="step" [ngClass]="{'active': isAfterStatus('Placed', order.orderStatus) && (order.orderStatus === 'shipped' || isAfterStatus('shipped', order.orderStatus))}">
+            <div class="circle"></div>
+            <div class="label">Shipped</div>
+          </div>
+          <div class="step" [ngClass]="{'active': isAfterStatus('shipped', order.orderStatus) && (order.orderStatus === 'out for delivery' || isAfterStatus('out for delivery', order.orderStatus))}">
+            <div class="circle"></div>
+            <div class="label">Out for Delivery</div>
+          </div>
+          <div class="step" [ngClass]="{'active': isAfterStatus('out for delivery', order.orderStatus) && order.orderStatus === 'Delivered'}">
+            <div class="circle"></div>
+            <div class="label">Delivered</div>
+          </div>
+        </div>
+        <div class="order-details-content">
+          <div class="delivery-address">
+            <ul>
+              <h4>Shipping Address:</h4>
+              <p class="deliverydetails">{{ order.fullName }}</p>
+              <p class="deliverydetails">{{ order.houseNo }}, {{ order.areaDetails }},
+                {{ order.city }}, {{ order.state }}, {{ order.pinCode }}</p>
+              <p class="deliverydetails">Mobile Number : {{ order.mobileNumber }}</p>
+            </ul>
+          </div>
+          <div>
+            <p class="payment">Status: {{ order.orderStatus}}</p>
+            <p class="payments">Mode of Payment: {{ order.paymentMethod }}</p>
+          </div>
+          <div>
+            <p class="rating"><i class="fas fa-star"></i> Rate & Review Product</p>
+            <p class="rating"><i class="fa-solid fa-download"></i> Download Invoice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

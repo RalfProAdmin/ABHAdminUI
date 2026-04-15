@@ -1,0 +1,9 @@
+<div class="container">
+  <!-- <h1 mat-dialog-title>Mobile Dialog</h1> -->
+  <div class="sym" (click)="closeForm()">&#x2715;</div>
+  <mat-form-field class="no-border">
+    <mat-label>Mobile Number</mat-label>
+    <input class="input" matInput [(ngModel)]="mobileNumber" />
+  </mat-form-field>
+  <button class="udphone" mat-flat-button (click)="updatePhoneNumber()">Update</button>
+</div>

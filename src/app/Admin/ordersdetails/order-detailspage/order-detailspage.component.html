@@ -1,0 +1,63 @@
+<div class="container mt-4">
+    <h2 class="mb-4">Order Details - Order ID: {{ orderId }}</h2>
+  
+    <!-- Ordered Products Table -->
+    <h4 class="mb-3">Ordered Products</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle text-center" *ngIf="orderedProducts && orderedProducts.length > 0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Image</th>
+            <th>Product Name</th>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of orderedProducts; index as i">
+            <td>{{ i + 1 }}</td>
+            <td><img [src]="product.imageUrl" alt="product" class="img-thumbnail" width="60"></td>
+            <td>{{ product.productName }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>₹{{ product.price }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Shipping Address and Delivery Details Side by Side -->
+    <div class="row mb-4">
+      <!-- Shipping Address -->
+      <div class="col-md-6">
+        <div class="card shadow-sm p-3 mb-3">
+          <h5 class="card-title">Shipping Address</h5>
+          <div class="card-body p-0">
+            <p><strong>Name:</strong> {{ shippingAddress?.fullName }}</p>
+            <p><strong>Phone:</strong> {{ shippingAddress?.mobileNumber }}</p>
+            <p><strong>Address:</strong> {{ shippingAddress?.areaDetails }}, {{ shippingAddress?.city }} - {{ shippingAddress?.pinCode }}</p>
+            <p><strong>State:</strong> {{ shippingAddress?.state }}</p>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Delivery Details -->
+      <div class="col-md-6">
+        <div class="card shadow-sm p-3 mb-3">
+          <h5 class="card-title">Delivery Details</h5>
+          <div class="card-body p-0">
+            <p><strong>Receiver:</strong> {{ deliveryDetails?.fullName }}</p>
+            <p><strong>Tracking No:</strong> {{ deliveryDetails?.trackingNumber }}</p>
+            <p><strong>Post Office:</strong> {{ deliveryDetails?.postOfficeBranch }}</p>
+            <p><strong>Dispatch Date:</strong> {{ deliveryDetails?.dispatchDate | date: 'mediumDate' }}</p>
+            <p><strong>Expected Delivery:</strong> {{ deliveryDetails?.expectedDeliveryDate | date: 'mediumDate' }}</p>
+            <p><strong>Sender Contact:</strong> {{ deliveryDetails?.senderContact }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+  </div>
+  

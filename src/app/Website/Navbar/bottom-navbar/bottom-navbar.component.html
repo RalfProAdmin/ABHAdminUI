@@ -1,0 +1,31 @@
+<app-top-navbar></app-top-navbar>
+<div class="bottom-navbar">
+    <div class="nav-item">
+      <button mat-icon-button (click)="navigateToHome()">
+      <mat-icon class="home-icon" matTooltip="Home" fontIcon="home"></mat-icon>
+    </button>
+    </div>
+    <div class="nav-item">
+      <button mat-icon-button>
+        <mat-icon class="search-icon" matTooltip="Search" fontIcon="search"></mat-icon>
+
+      </button>
+    </div>
+    <div class="nav-item">
+      <button mat-icon-button (click)="navigateToWishlist()">
+        <mat-icon class="wishlist-icon" matTooltip="Wishlist" fontIcon="favorite"></mat-icon>
+      </button>
+    </div>
+    <div class="nav-item">
+      <button mat-icon-button (click)="navigateToCart()">
+        <mat-icon *ngIf="cartItemCount > 0; else noBadge" matBadge="{{ cartItemCount }}" matBadgePosition="above after"
+          class="cart-icon custom-badge" matTooltip="Cart" fontIcon="shopping_cart">
+        </mat-icon>
+        <ng-template #noBadge>
+          <mat-icon class="cart-icon" matTooltip="Cart" fontIcon="shopping_cart">
+          </mat-icon>
+        </ng-template>
+      </button>
+    </div>
+  </div>
+  

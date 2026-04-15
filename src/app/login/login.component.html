@@ -1,0 +1,79 @@
+<div class="container1" [style.background]="navbarColor">
+    <div [class.right-panel-active]="rightPanelActive" class="container" id="container">
+      <div class="form-container sign-up-container">
+
+        <form [formGroup]="signupForm" (ngSubmit)="register()" novalidate>
+          <h1>Create Account</h1>
+         
+          <input formControlName="firstName" type="text" placeholder="First Name" required
+            [class.invalid]="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched" />
+          <div *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched"
+            class="error-message right-align">
+            
+          </div>
+
+          <input formControlName="lastName" type="text" placeholder="Last Name" required
+            [class.invalid]="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched" />
+          <div *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched"
+            class="error-message right-align">
+           
+          </div>
+
+          <input formControlName="mobileNumber" type="text" placeholder="Mobile Number" required
+            [class.invalid]="signupForm.get('mobileNumber')?.invalid && signupForm.get('mobileNumber')?.touched" />
+          <div *ngIf="signupForm.get('mobileNumber')?.invalid && signupForm.get('mobileNumber')?.touched"
+            class="error-message right-align">
+            Mobile Number must be 10 digits
+          </div>
+
+          <input formControlName="email" type="email" placeholder="Email" required
+            [class.invalid]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" />
+          <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched"
+            class="error-message right-align">
+            
+Please provide a valid email address.
+          </div>
+
+          <input formControlName="password" type="password" placeholder="Password" required
+            [class.invalid]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched" />
+          <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched"
+            class="error-message right-align">
+            Please provide a password; it must be a minimum of six characters in length
+          </div>
+
+          <input formControlName="confirmPassword" type="password" placeholder="Confirm Password" required
+            [class.invalid]="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched" />
+          <div *ngIf="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched"
+            class="error-message right-align">
+            Please provide a password; it must be a minimum of 6 characters in length
+          </div>
+
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+      <div class="form-container sign-in-container">
+        <form #form="ngForm" (ngSubmit)="login()">
+          <h1>Sign in</h1>
+          <input type="email" placeholder="Email" [(ngModel)]="Email" name="email" />
+          <input type="password" placeholder="Password" [(ngModel)]="Password" name="password" />
+          <a href="#">Forgot your password?</a>
+          <button type="submit">Sign In</button>
+        </form>
+      </div>
+      <div class="overlay-container">
+        <div class="overlay" [style.background]="navbarColor">
+          <div class="overlay-panel overlay-left">
+            <h1>Welcome Back!</h1>
+            <p>To keep connected with us please login with your personal info</p>
+            <button class="ghost" id="signIn" (click)="toggleSignIn()">Sign In</button>
+          </div>
+          <div class="overlay-panel overlay-right">
+            <h1>Hello, Friend!</h1>
+            <p>Enter your personal details and start journey with us</p>
+            <button class="ghost" id="signUp" (click)="toggleSignUp()">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

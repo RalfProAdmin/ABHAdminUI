@@ -1,0 +1,72 @@
+.btn {
+  float: right;
+  border: 1px solid gray;
+  width: 200px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+mat-checkbox {
+  margin-left: 5px;
+}
+
+.custom-checkbox .checkbox-text {
+  font-size: 16px;
+  color: #333;
+}
+
+mat-form-field.matInput {
+  font-size: 10px;
+  /* font-size: 100%; */
+}
+
+.input-field {
+  font-size: 15px;
+  width: 40%;
+}
+
+.formControlBG {
+  padding: 15px;
+  margin-top: 20px;
+  width: 800px;
+  font-size: 100%;
+  color: #979797;
+  padding-bottom: 90px;
+  margin-left: 0; /* Ensure the form is aligned to the left */
+}
+
+.header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 1.5em;
+  color: #333333;
+  margin: 0;
+}
+
+.section-heading {
+  display: flex;
+  color: #333333;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.section-heading mat-icon {
+  margin-right: 10px;
+}
+
+.section-heading .text {
+  font-size: 1.2em;
+  color: #333333;
+}
+
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #2204ec;
+}
+
+.mat-checkbox-checked.mat-accent .mat-checkbox-frame {
+  border-color: #1a04e3;
+}

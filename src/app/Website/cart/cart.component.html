@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="shopping-cart-container">
+    <h2>Your Basket</h2>
+    <ng-container *ngIf="cartItems.length > 0; else emptyCart">
+      <div class="cart-headings row">
+        <div class="heading-item col-6 col-md-4 col-lg-4">Items</div>
+        <div class="heading-quantity col-2 col-md-2 col-lg-2">Quantity</div>
+        <div class="heading-subtotal col-4 col-md-4 col-lg-4">Sub-total</div>
+      </div>
+      <div class="cart-item row" *ngFor="let item of cartItems">
+        <div class="cart-item-details d-flex flex-wrap w-100">
+          <!-- Item Info Section -->
+          <div class="item-info-section col-12 col-md-6 col-lg-6 d-flex align-items-center">
+            <img class="item-image" [src]="item.imageUrl" alt="{{ item.productName }}">
+            <div class="item-description ms-3">
+              <h4>{{ item.productName }}</h4>
+              <p class="item-price">Price: {{ item.price | currency:'INR':'symbol':'1.2-2' }}</p>
+            </div>
+          </div>
+          
+          <!-- Item Quantity Section -->
+          <div class="item-quantity-section col-12 col-md-3 col-lg-3 d-flex justify-content-center align-items-center">
+            <div class="quantity-controls">
+              <button mat-icon-button color="primary" (click)="decreaseQuantity(item)">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span class="item-quantity">{{ item.quantity }}</span>
+              <button mat-icon-button color="primary" (click)=" increaseQuantity(item)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Item Subtotal Section -->
+          <div class="item-subtotal col-12 col-md-3 col-lg-3 d-flex justify-content-center align-items-center">
+            <p class="item-total-price">{{ item.quantity * item.price | currency:'INR':'symbol':'1.2-2' }}</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #emptyCart>
+      <p class="empty-items">You have no items in your basket. Start Adding !!</p>
+      <button class="continue-shopping-button" (click)="continueShopping()" [style.background]="navbarColor">Continue Shopping</button>
+    </ng-template>
+  </div>
+
+  <!-- Cart Total Section -->
+  <div class="cart-total-container" *ngIf="cartItems.length > 0">
+    <div class="cart-total">
+      <p>Total Amount: {{ getTotalPrice() | currency:'INR':'symbol':'1.2-2' }}</p>
+      <button class="checkout-button" (click)="checkout()">Checkout</button>
+    </div>
+  </div>
+</div>

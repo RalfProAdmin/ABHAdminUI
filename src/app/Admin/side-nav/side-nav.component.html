@@ -1,0 +1,72 @@
+<mat-drawer-container class="example-container">
+    <mat-drawer mode="side" opened>
+      <div class="head-settings">
+        <span>Admin Dashboard</span>
+      </div>
+      <mat-nav-list>
+        <a mat-list-item (click)="showDashboard()" [class.selected]="selectedMenuItem === 'dashboard'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">dashboard</mat-icon>
+            <div class="menu-text">Dashboard</div>
+          </div>
+        </a>
+        <a mat-list-item (click)="showProducts()" [class.selected]="selectedMenuItem === 'products'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">inventory</mat-icon>
+            <div class="menu-text">Products</div>
+          </div>
+        </a>
+        <a mat-list-item (click)="showOrders()" [class.selected]="selectedMenuItem === 'orders'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">shopping_cart</mat-icon>
+            <div class="menu-text">Orders</div>
+          </div>
+        </a>
+        <a mat-list-item (click)="showCancelledOrders()" [class.selected]="selectedMenuItem === 'cancelledorders'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">shopping_cart</mat-icon>
+            <div class="menu-text">Cancelled Orders</div>
+          </div>
+        </a>
+        <a mat-list-item (click)="showCustomers()" [class.selected]="selectedMenuItem === 'customers'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">people</mat-icon>
+            <div class="menu-text">Customers</div>
+          </div>
+        </a>
+        <a mat-list-item (click)="Categories()" [class.selected]="selectedMenuItem === 'Categories'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">people</mat-icon>
+            <div class="menu-text">Categories</div>
+          </div>
+        </a>
+        <a mat-list-item (click)="showContactInfo()" [class.selected]="selectedMenuItem === 'contactinfo'">
+          <div class="sett-icons">
+            <mat-icon class="mat-icon">contact_mail</mat-icon>
+            <div class="menu-text">Contact Info</div>
+          </div>
+        </a>
+      </mat-nav-list>
+    </mat-drawer>
+  
+    <mat-drawer-content>
+      <!-- <ng-container *ngIf="selectedMenuItem === 'dashboard'">
+        <app-dashboard></app-dashboard>
+      </ng-container> -->
+      <ng-container *ngIf="selectedMenuItem === 'products'">
+        <app-products></app-products>
+      </ng-container>
+      <!-- <ng-container *ngIf="selectedMenuItem === 'orders'">
+        <app-orders></app-orders>
+      </ng-container> -->
+      <ng-container *ngIf="selectedMenuItem === 'customers'">
+        <app-customers-list></app-customers-list>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'Categories'">
+        <app-categories></app-categories>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'contactinfo'">
+        <app-contact-info></app-contact-info>
+      </ng-container>
+    </mat-drawer-content>
+  </mat-drawer-container>

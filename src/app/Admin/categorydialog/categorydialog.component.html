@@ -1,0 +1,29 @@
+<h1 mat-dialog-title>{{ data?.categoryId ? 'Edit Category' : 'Add Category' }}</h1>
+<div mat-dialog-content>
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+    <!-- Category Name Input -->
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Category Name</mat-label>
+      <input matInput formControlName="categoryName" required />
+      <mat-error *ngIf="categoryForm.get('categoryName')?.hasError('required')">
+        Category name is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Hidden Parent Category ID for Subcategories -->
+    <input type="hidden" formControlName="parentCategoryId" />
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <!-- Cancel Button -->
+  <button mat-button (click)="onCancel()">Cancel</button>
+
+  <!-- Delete Button (Only shows when editing a category) -->
+  <button mat-raised-button color="warn" *ngIf="data?.categoryId" (click)="onDelete()">Delete</button>
+
+  <!-- Save/Update Button -->
+  <button mat-raised-button color="primary" [disabled]="categoryForm.invalid" (click)="onSubmit()">
+    {{ data?.categoryId ? 'Update' : 'Save' }}
+  </button>
+</div>

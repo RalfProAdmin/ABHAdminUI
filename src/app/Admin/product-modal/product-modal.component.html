@@ -1,0 +1,166 @@
+<h1 mat-dialog-title>{{ productObj.productId ? 'Update Product' : 'New Product' }}</h1>
+<div mat-dialog-content>
+  <form #productFrm="ngForm">
+    <div class="row">
+      <!-- Product Name -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Name</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.productName" name="productName"
+               #productName="ngModel" required placeholder="Enter Product Name">
+        <div class="validation-error" *ngIf="productName.touched || productName.dirty">
+          <div *ngIf="productName.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <!-- Offer -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Offer</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.offer" name="offer"
+               #offer="ngModel" required placeholder="Enter Offer">
+        <div class="validation-error" *ngIf="offer.touched || offer.dirty">
+          <div *ngIf="offer.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+      <!-- Price -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Price</label>
+        <input type="number" class="form-control" [(ngModel)]="productObj.price" name="price" #price="ngModel"
+               required placeholder="Enter Price">
+        <div class="validation-error" *ngIf="price.touched || price.dirty">
+          <div *ngIf="price.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <!-- Category -->
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Category</mat-label>
+          <mat-select [(ngModel)]="productObj.categoryId" name="category" #category="ngModel" required>
+
+            <mat-option [value]="null">Select a Category</mat-option>
+            <ng-container *ngFor="let category of flattenedCategories">
+              <mat-option [value]="category.categoryId">
+                {{ category.displayName }}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+      
+          <div class="validation-error" *ngIf="category.touched || category.dirty">
+            <div *ngIf="category.errors?.['required']">This field is required</div>
+          </div>
+        </mat-form-field>
+      </div>
+      
+      <!-- Availability -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Availability</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.availability" name="availability"
+               #availability="ngModel" required placeholder="Enter Availability">
+        <div class="validation-error" *ngIf="availability.touched || availability.dirty">
+          <div *ngIf="availability.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <!-- Delivery Span -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Delivery Span</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.deliverySpan" name="deliverySpan"
+               #deliverySpan="ngModel" required placeholder="Enter Delivery Span">
+        <div class="validation-error" *ngIf="deliverySpan.touched || deliverySpan.dirty">
+          <div *ngIf="deliverySpan.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+      <!-- Image URL -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Image URL</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.imageUrl" name="imageUrl"
+               #imageUrl="ngModel" required placeholder="Enter Image URL">
+        <div class="validation-error" *ngIf="imageUrl.touched || imageUrl.dirty">
+          <div *ngIf="imageUrl.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <!-- Description -->
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">About Product</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.description" name="description"
+               #description="ngModel" required placeholder="Enter Description">
+        <div class="validation-error" *ngIf="description.touched || description.dirty">
+          <div *ngIf="description.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="fw-semibold my-1">Benefits</label>
+        <input type="text" class="form-control" [(ngModel)]="productObj.benefits" name="benefits"
+               #benefits="ngModel" required placeholder="Enter Benefits">
+        <div class="validation-error" *ngIf="benefits.touched || benefits.dirty">
+          <div *ngIf="benefits.errors?.['required']">This field is required</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+  <!-- Enquiry -->
+  <div class="col-md-6">
+    <label class="fw-semibold my-1">Enquiry</label>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" id="enquiryEnable" name="enquiry"
+             [(ngModel)]="productObj.enquiry" [value]="true" #enquiry="ngModel" required>
+      <label class="form-check-label" for="enquiryEnable">Enable</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" id="enquiryDisable" name="enquiry"
+             [(ngModel)]="productObj.enquiry" [value]="false">
+      <label class="form-check-label" for="enquiryDisable">Disable</label>
+    </div>
+    <div class="validation-error" *ngIf="enquiry.touched || enquiry.dirty">
+      <div *ngIf="enquiry.errors?.['required']">Please select an option</div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <label class="fw-semibold my-1">Book Condition</label>
+
+    <div class="form-check">
+      <input class="form-check-input"
+             type="radio"
+             id="used"
+             name="bookCondition"
+             [(ngModel)]="productObj.isUsed"
+             [value]="true"
+             #isUsed="ngModel"
+             required>
+      <label class="form-check-label" for="used">Used</label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input"
+             type="radio"
+             id="new"
+             name="bookCondition"
+             [(ngModel)]="productObj.isUsed"
+             [value]="false">
+      <label class="form-check-label" for="new">New</label>
+    </div>
+
+    <div class="validation-error" *ngIf="isUsed.touched || isUsed.dirty">
+      <div *ngIf="isUsed.errors?.['required']">Please select an option</div>
+    </div>
+  </div>
+</div>
+
+
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button color="primary" (click)="productObj.productId ? onUpdate(productFrm) : onSave(productFrm)" 
+          [disabled]="productFrm.invalid">
+    <span *ngIf="isApiCallInProgress" class="spinner-border spinner-border-sm me-2"></span>
+    {{ productObj.productId ? 'Update' : 'Create' }}
+  </button>
+  <button mat-button color="warn" (click)="onNoClick()">Cancel</button>
+</div>

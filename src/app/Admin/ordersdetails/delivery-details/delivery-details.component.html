@@ -1,0 +1,51 @@
+<div class="container mt-5">
+    <div class="card shadow-lg">
+      <h3 class="mb-4 text-center">Shipment Dispatch Details</h3>
+      <form [formGroup]="shipmentForm" (ngSubmit)="onSubmit()">
+  
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Order ID</label>
+                <input formControlName="orderId" type="text" class="form-control" readonly />
+              </div>
+              
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input formControlName="fullName" type="text" class="form-control" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Dispatch Date</label>
+            <input formControlName="dispatchDate" type="date" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Expected Delivery Date</label>
+            <input formControlName="expectedDeliveryDate" type="date" class="form-control" />
+          </div>
+        </div>
+  
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Post Office Branch</label>
+            <input formControlName="postOfficeBranch" type="text" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Tracking Number</label>
+            <input formControlName="trackingNumber" type="text" class="form-control" />
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label class="form-label">Sender Contact</label>
+          <input formControlName="senderContact" type="text" class="form-control" />
+        </div>
+  
+        <div class="text-left mb-3">
+          <button type="submit" class="btn btn-primary px-4">Send Shipment Info</button>
+        </div>
+  
+      </form>
+    </div>
+  </div>

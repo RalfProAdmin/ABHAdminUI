@@ -1,0 +1,49 @@
+<div class="card p-4 shadow rounded">
+  <h3 class="mb-4">Contact Info Settings</h3>
+
+  <form [formGroup]="contactForm" (ngSubmit)="save()">
+    <!-- Enquiry Message -->
+    <div class="mb-3">
+      <label>Enquiry Message:</label>
+      <textarea class="form-control" formControlName="enquiryMessage"></textarea>
+      <div *ngIf="contactForm.get('enquiryMessage')?.invalid && contactForm.get('enquiryMessage')?.touched"
+        class="text-danger small mt-1">
+        Enquiry message is required.
+      </div>
+    </div>
+
+    <!-- Emails -->
+    <div class="mb-3">
+      <label>Emails:</label>
+      <div *ngFor="let email of emails.controls; let i = index" class="d-flex align-items-start mb-2">
+        <input type="email" class="form-control w-75" [formControl]="getEmailControl(i)" />
+        <button type="button" (click)="removeEmail(i)" class="btn btn-danger btn-sm ms-2"
+          [disabled]="emails.length === 1">Remove</button>
+      </div>
+      <div *ngIf="emails.invalid && emails.touched" class="text-danger small mt-1">
+        At least one valid email is required.
+      </div>
+      <button type="button" class="btn btn-secondary mt-2" (click)="addEmail()">Add Email</button>
+    </div>
+
+    <!-- Mobile Numbers -->
+    <div class="mb-3">
+      <label>Mobile Numbers:</label>
+      <div *ngFor="let mobile of mobileNumbers.controls; let i = index" class="d-flex align-items-start mb-2">
+        <input type="text" class="form-control w-75" [formControl]="getMobileControl(i)" />
+        <button type="button" (click)="removeMobile(i)" class="btn btn-danger btn-sm ms-2"
+          [disabled]="mobileNumbers.length === 1">Remove</button>
+      </div>
+      <div *ngIf="mobileNumbers.invalid && mobileNumbers.touched" class="text-danger small mt-1">
+        At least one mobile number is required.
+      </div>
+      <button type="button" class="btn btn-secondary mt-2" (click)="addMobile()">Add Mobile</button>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn btn-primary" type="submit" [disabled]="contactForm.invalid || isLoading">
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+      Save
+    </button>
+  </form>
+</div>

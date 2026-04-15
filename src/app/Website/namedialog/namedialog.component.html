@@ -1,0 +1,19 @@
+<div class="container">
+  <!-- Close button -->
+  <div class="sym" (click)="closeForm()">&#x2715;</div>
+
+  <!-- First Name Field -->
+  <mat-form-field class="no-border">
+    <mat-label>First Name</mat-label>
+    <input matInput [(ngModel)]="firstName">
+  </mat-form-field>
+
+  <!-- Last Name Field -->
+  <mat-form-field class="no-border">
+    <mat-label>Last Name</mat-label>
+    <input matInput [(ngModel)]="lastName">
+  </mat-form-field><br>
+
+  <!-- Update Button -->
+  <button class="btn" mat-flat-button color="primary" (click)="updateName()">Update</button>
+</div>

@@ -1,0 +1,91 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Order Details - Order ID: {{ orderId }}</h2>
+
+  <!-- Ordered Products -->
+  <h4 class="mb-3">Ordered Products</h4>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle text-center"
+           *ngIf="orderedProducts?.length">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Image</th>
+          <th>Product Name</th>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of orderedProducts; index as i">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <img [src]="product.imageUrl" class="img-thumbnail" width="60">
+          </td>
+          <td>{{ product.productName }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.quantity }}</td>
+          <td>₹{{ product.price }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Shipping Address & Refund Details -->
+  <div class="row mb-4">
+
+    <!-- Shipping Address -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3 mb-3">
+        <h5 class="card-title">Shipping Address</h5>
+        <div class="card-body p-0">
+          <p><strong>Name:</strong> {{ shippingAddress?.fullName }}</p>
+          <p><strong>Phone:</strong> {{ shippingAddress?.mobileNumber }}</p>
+          <p>
+            <strong>Address:</strong>
+            {{ shippingAddress?.areaDetails }},
+            {{ shippingAddress?.city }} - {{ shippingAddress?.pinCode }}
+          </p>
+          <p><strong>State:</strong> {{ shippingAddress?.state }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refund Details -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3 mb-3" *ngIf="refundDetails">
+        <h5 class="card-title">Refund Details</h5>
+        <div class="card-body p-0">
+
+          <p><strong>Refund Amount:</strong> ₹{{ refundDetails.refundAmount }}</p>
+          <p><strong>Payment Type:</strong> {{ refundDetails.refundPaymentType }}</p>
+
+          <!-- Bank Refund -->
+          <div *ngIf="refundDetails.refundPaymentType === 'bank'">
+            <p><strong>Account Name:</strong>
+              {{ refundDetails.refundBankDetails?.accountName }}
+            </p>
+            <p><strong>Account Number:</strong>
+              {{ refundDetails.refundBankDetails?.accountNumber }}
+            </p>
+            <p><strong>IFSC:</strong>
+              {{ refundDetails.refundBankDetails?.ifscCode }}
+            </p>
+          </div>
+
+          <!-- UPI Refund -->
+          <div *ngIf="refundDetails.refundPaymentType === 'upi'">
+            <p><strong>UPI ID:</strong> {{ refundDetails.refundUpiId }}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- No Refund Case -->
+      <div class="alert alert-warning" *ngIf="!refundDetails">
+        Refund not initiated for this order.
+      </div>
+    </div>
+
+  </div>
+</div>

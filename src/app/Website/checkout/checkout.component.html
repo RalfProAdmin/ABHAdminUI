@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="checkout-container">
+    <h2>Checkout</h2>
+
+    <div class="section delivery-address">
+      <h3>Delivery Address</h3>
+      <ng-container *ngIf="addresses.length > 0; else noAddress">
+        <mat-radio-group [(ngModel)]="selectedAddress">
+          <mat-radio-button *ngFor="let address of addresses" [value]="address">
+            <mat-card class="mat-elevation-z4 address-card">
+              <mat-card-header>
+                <mat-card-title>{{ address.fullName }}</mat-card-title>
+              </mat-card-header>
+              <mat-card-content class="ad-card">
+                <p>{{ address.houseNo }}, {{ address.areaDetails }}</p>
+                <p>{{ address.city }}, {{ address.state }} - {{ address.pinCode }}</p>
+                <p>Mobile: {{ address.mobileNumber }}</p>
+              </mat-card-content>
+    
+              <div class="edit-icon">
+                <button mat-icon-button color="primary" (click)="editAddress(address)">
+                  Edit
+                </button>
+              </div>
+            </mat-card>
+          </mat-radio-button>
+        </mat-radio-group>
+      </ng-container>
+      <ng-template #noAddress>
+        <p>No address selected</p>
+      </ng-template>
+      <p class="new-address" (click)="addAddress()">
+        <i class="fas fa-plus"></i> ADD A NEW ADDRESS
+      </p>
+    
+      <div *ngIf="showAddressForm">
+        <app-edit-address 
+          [data]="selectedAddress" 
+          (addressUpdated)="handleAddressUpdated($event)" 
+          (cancelEdit)="closeAddressForm()">
+        </app-edit-address>
+      </div>
+    </div>
+    
+    <div class="section payment-method">
+      <h3>Payment Method</h3>
+      <mat-radio-group [(ngModel)]="selectedPaymentMethod">
+        <mat-radio-button value="UPI">
+          <mat-icon>account_balance</mat-icon>
+          UPI
+        </mat-radio-button><br>
+        <mat-radio-button value="Card">Credit/Debit/ATM Card</mat-radio-button><br>
+        <mat-radio-button value="NetBanking">Net Banking</mat-radio-button><br>
+        <mat-radio-button value="Cash on Delivery">Cash on Delivery</mat-radio-button><br>
+      </mat-radio-group>
+    </div>
+
+    <div class="section order-summary">
+      <h3>Order Summary</h3>
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <div class="cart-item-details">
+          <img class="item-image" [src]="item.imageUrl" alt="{{ item.productName }}">
+          <div class="item-description">
+            <h4>{{ item.productName }}</h4>
+            <p class="item-price">Price: {{ item.price | currency:'INR':'symbol':'1.2-2' }}</p>
+            <p class="item-quantity">Quantity: {{ item.quantity }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="total-amount">
+        <p>Total Amount Payable: {{ getTotalPrice() | currency:'INR':'symbol':'1.2-2' }}</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="placeOrder()">Place Order</button>
+    </div>
+  </div>
+</div>
+

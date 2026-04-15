@@ -1,0 +1,39 @@
+.search-container {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  /* Input field styles */
+  .search-container input {
+    border-radius: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+  }
+  
+  .search-container input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+  
+  /* Make table responsive */
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  .custom-table {
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  /* Hover effect on rows */
+  .table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+  }
+  
+  /* Center checkboxes */
+  td.text-center {
+    vertical-align: middle;
+  }
+  

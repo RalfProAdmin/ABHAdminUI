@@ -1,0 +1,107 @@
+/* Container for the content */
+.container {
+  padding-top: 40px;
+  font-weight: lighter;
+}
+
+/* Header section styling */
+.header {
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  margin-left: 20px;
+}
+
+/* Edit button styling */
+.edit {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* Title styles */
+h2 {
+  font-weight: 300;
+}
+
+/* Profile name styling */
+.name {
+  font-weight: lighter;
+}
+
+/* Edit button on mobile */
+h3 {
+  margin-left: 10px;
+  cursor: pointer;
+  margin-top: 3px;
+  font-weight: 300;
+}
+
+/* Styling for profile card content */
+mat-card-content p i {
+  margin-right: 10px;
+}
+
+/* Profile details styling */
+.p-details {
+  margin-top: 15px;
+  font-weight: lighter;
+}
+
+/* Flexbox grid container for the profile cards */
+.row {
+  display: flex;
+  flex-wrap: wrap; /* Wrap items to prevent overflow */
+  margin: 0; /* Remove any margins to prevent overflow */
+  padding: 0; /* Remove any padding to prevent overflow */
+}
+
+/* Columns styling for medium screens */
+.col-md-4 {
+  box-sizing: border-box; /* Ensures padding is included in width */
+  flex: 0 0 33.3333%; /* Ensures columns fit within the row */
+  max-width: 33.3333%; /* Prevent columns from exceeding 1/3rd of the row */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 10px;
+  }
+
+  .edit {
+    margin-top: 10px;
+    margin-left: 0;
+  }
+
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+  }
+
+  /* Stacking the profile cards vertically */
+  .row {
+    flex-direction: column; /* Stack the profile cards */
+  }
+
+  .col-md-4 {
+    flex: 0 0 100%; /* Make each card take up full width */
+    max-width: 100%; /* Ensure each card takes the full width */
+    margin-bottom: 20px; /* Add space between stacked cards */
+  }
+}
+
+@media (max-width: 480px) {
+  .header h2 {
+    font-size: 1.2em; /* Smaller font size for very small screens */
+  }
+
+  .edit {
+    font-size: 0.9em;
+  }
+
+  .p-details {
+    font-size: 0.9em; /* Make text a bit smaller for small screens */
+  }
+}

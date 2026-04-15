@@ -1,0 +1,63 @@
+<div class="containe">
+  <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)">
+    <div class="row">
+      <div class="col-lg-6 col-md-12 mb-3">
+        <div class="form-group">
+          <input type="text" name="name" id="name" class="form-control" required [(ngModel)]="contactUsData.name" placeholder="Your Name" #name="ngModel">
+          <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger">
+            Name is required.
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 mb-3">
+        <div class="form-group">
+          <input type="email" name="email" id="email" class="form-control" required [(ngModel)]="contactUsData.email" placeholder="Your Email" #email="ngModel">
+          <div *ngIf="email.invalid && (email.dirty || email.touched)" class="alert alert-danger">
+            Valid email is required.
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-lg-6 col-md-12 mb-3">
+        <div class="form-group">
+          <input type="text" name="phone" id="phone" class="form-control" required [(ngModel)]="contactUsData.phone" placeholder="Your Phone" #phone="ngModel">
+          <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="alert alert-danger">
+            Phone number is required.
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 mb-3">
+        <div class="form-group">
+          <select name="query" id="query" class="form-control" required [(ngModel)]="contactUsData.query" #query="ngModel">
+            <option value="" disabled selected>Type of Issue</option>
+            <option value="change_delivery_slot">Change delivery slot</option>
+            <option value="returns_exchanges">Returns & Exchanges</option>
+            <option value="cancel_orders">Cancel Orders</option>
+          </select>
+          <div *ngIf="query.invalid && (query.dirty || query.touched)" class="alert alert-danger">
+            Please select a query type.
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-12 mb-3">
+        <div class="form-group">
+          <textarea name="message" class="form-control" id="message" cols="30" rows="6" required [(ngModel)]="contactUsData.message" placeholder="Your Message" #message="ngModel"></textarea>
+          <div *ngIf="message.invalid && (message.dirty || message.touched)" class="alert alert-danger">
+            Message is required.
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-12 mb-3" style="text-align: right;">
+        <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">Submit</button>
+      </div>
+    </div>
+  </form>
+</div>

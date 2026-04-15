@@ -1,0 +1,94 @@
+<mat-toolbar [style.background]="navbarColor" color="primary">
+  <button mat-icon-button (click)="sidenav.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span style="flex: 1 1 auto; text-align: center;">Admin </span>
+  <button mat-button *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+  <button mat-button *ngIf="!isLoggedIn" (click)="login()">Login</button>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item (click)="selectMenu('dashboard', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Dashboard</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('products', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Products</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('ordersdetails', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Orders</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('cancelledorders', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Cancelled Orders</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('customers', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Customers</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('categories', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Categories</span>
+      </a>
+      <!-- <a mat-list-item (click)="selectMenu('updateorderstatus', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Update Orders Status</span>
+      </a> -->
+      <!-- <a mat-list-item (click)="selectMenu('productstatus', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Product Status</span>
+      </a> -->
+      <a mat-list-item (click)="selectMenu('dynamiccolor', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Change Theme</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('productstatus', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Product Status</span>
+      </a>
+      <a mat-list-item (click)="selectMenu('contact-info', sidenav)" class="nav-item">
+        
+        <span class="mat-list-text">Contact Info</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="content">
+      <ng-container *ngIf="selectedMenuItem === 'dashboard'">
+        <app-admin-dashboard></app-admin-dashboard>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'products'">
+        <app-products></app-products>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'ordersdetails'">
+        <app-ordersdetails></app-ordersdetails>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'cancelledorders'">
+      <app-cancelled-orders ></app-cancelled-orders>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'customers'">
+        <app-customers-list></app-customers-list>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'categories'">
+        <app-categories></app-categories>
+      </ng-container>
+      <!-- <ng-container *ngIf="selectedMenuItem === 'updateorderstatus'">
+        <app-updateorderstatus></app-updateorderstatus>
+      </ng-container> -->
+      <ng-container *ngIf="selectedMenuItem === 'productstatus'">
+        <app-productstatus></app-productstatus>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'dynamiccolor'">
+        <app-colorpicker></app-colorpicker>
+      </ng-container>
+      <ng-container *ngIf="selectedMenuItem === 'contact-info'">
+        <app-contact-info></app-contact-info>
+        </ng-container>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

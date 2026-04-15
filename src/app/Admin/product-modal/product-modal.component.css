@@ -1,0 +1,21 @@
+/* Allow dialog to use more height */
+::ng-deep .mat-dialog-container {
+  padding: 0;
+  max-height: 90vh;
+}
+
+/* Scroll only content, not whole dialog */
+::ng-deep .mat-dialog-content {
+  max-height: calc(90vh - 120px); /* header + footer */
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* Keep buttons always visible */
+::ng-deep .mat-dialog-actions {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0;
+}

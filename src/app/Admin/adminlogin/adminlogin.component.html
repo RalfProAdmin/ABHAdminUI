@@ -1,0 +1,10 @@
+<div class="login-container">
+    <h2>Admin Login</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div>
+        <input type="email" placeholder="Email" formControlName="Email" />
+        <input type="password" placeholder="Password" formControlName="Password" />
+      </div>
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+    </form>
+  </div>

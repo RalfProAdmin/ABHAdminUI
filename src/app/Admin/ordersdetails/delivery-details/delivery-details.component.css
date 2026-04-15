@@ -1,0 +1,22 @@
+.card {
+    border-radius: 12px;
+    background-color: #ffffff;
+    padding: 1.5rem; /* Reduced padding */
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  .form-label {
+    font-weight: 500;
+  }
+  
+  button {
+    border-radius: 8px;
+  }
+  
+  @media (max-height: 768px) {
+    .card {
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+  }

@@ -1,0 +1,51 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 250px;
+  background-color: #f4f4f4; /* Light grey background */
+}
+
+.mat-toolbar {
+  background-color: #255492; /* Blue color */
+  color: white;
+}
+
+.mat-toolbar button {
+  color: white;
+}
+
+.content {
+  padding: 16px;
+}
+
+a.mat-list-item {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px; /* Padding for better spacing */
+  color: #333; /* Dark grey text color */
+  transition: background-color 0.3s; /* Smooth hover transition */
+  border-radius: 4px; /* Rounded corners */
+}
+
+a.mat-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.1); /* Light hover effect */
+}
+
+a.mat-list-item mat-icon {
+  margin-right: 16px;
+  color: #3f51b5; /* Blue icon color */
+}
+
+.mat-list-text {
+  flex: 1;
+  font-size: 16px; /* Slightly larger font size */
+  font-weight: 500; /* Medium font weight */
+}
+
+.selected {
+  background-color: rgba(63, 81, 181, 0.15); /* Light blue selected background */
+  font-weight: 600; /* Bold text for selected item */
+}

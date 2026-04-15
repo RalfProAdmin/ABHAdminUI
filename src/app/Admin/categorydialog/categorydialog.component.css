@@ -1,0 +1,17 @@
+.full-width {
+  width: 100%;
+}
+
+mat-dialog-content {
+  margin-bottom: 20px;
+}
+
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0;
+}
+
+button {
+  margin-left: 10px;
+}

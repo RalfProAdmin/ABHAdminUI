@@ -1,0 +1,99 @@
+<mat-toolbar [style.background]="navbarColor" color="primary" class="navbar" *ngIf="!isMobile"> 
+  <div class="left-content">
+    <span class="brand-logo" (click)="ekart()">Ekart</span>
+
+    <div class="menu-button" (mouseenter)="toggleMenu(true)" (mouseleave)="toggleMenu(false)">
+      <button mat-button>
+        <div class="menu-content">
+          <span>Shop By Category</span>
+          <span class="arrow-icon" [ngClass]="{'arrow-down': !menuOpened, 'arrow-up': menuOpened}">&#9660;</span>
+        </div>
+      </button>
+
+      <!-- Adjust the structure to ensure proper visibility -->
+      <div class="categories-dropdown" [ngClass]="{'show': menuOpened}">
+        <div class="categories-list">  
+          <div class="category-item">     
+            <a>Home</a>
+          </div>   
+          <ng-container *ngFor="let category of categories">
+            <div class="category-item" (mouseenter)="onMouseEnterCategory(category)" (mouseleave)="onMouseLeaveCategory()">
+              <a [routerLink]="['/productsbycategories', getRouterLink(category.categoryName), category.categoryId]">
+                {{ category.categoryName }}
+              </a>
+      
+              <!-- Subcategories -->
+              <div class="subcategories-list" [ngClass]="{'show': hoveredCategory === category}">
+                <ng-container *ngFor="let subCategory1 of category.subCategories">
+                  <div class="subcategory-item" (mouseenter)="onMouseEnterSubCategory(subCategory1)"
+                    (mouseleave)="onMouseLeaveSubCategory()">
+                    <a
+                      [routerLink]="['/productsbycategories', getRouterLink(subCategory1.categoryName), subCategory1.categoryId]">
+                      {{ subCategory1.categoryName }}
+                    </a>
+      
+                    <!-- Sub-subcategories -->
+                    <div class="sub-subcategories-list" [ngClass]="{'show': hoveredSubCategory === subCategory1}">
+                      <ng-container *ngFor="let subCategory2 of subCategory1.subCategories">
+                        <a
+                          [routerLink]="['/productsbycategories', getRouterLink(subCategory2.categoryName), subCategory2.categoryId]">
+                          {{ subCategory2.categoryName }}
+                        </a>
+                      </ng-container>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar component HTML -->
+  <div class="search-container">
+    <input matInput type="text" placeholder="Search for Products..." class="search-bar" [(ngModel)]="searchProductName">
+    <button mat-icon-button class="search-button" (click)="onSearch()">
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <div class="right-content">
+    <button mat-icon-button (click)="navigateToWishlist()">
+      <mat-icon class="wishlist-icon" matTooltip="Wishlist" fontIcon="favorite"></mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="navigateToCart()">
+      <mat-icon *ngIf="cartItemCount > 0; else noBadge" matBadge="{{ cartItemCount }}" matBadgePosition="above after"
+        class="cart-icon custom-badge" matTooltip="Cart" fontIcon="shopping_cart">
+      </mat-icon>
+      <ng-template #noBadge>
+        <mat-icon class="cart-icon" matTooltip="Cart" fontIcon="shopping_cart">
+        </mat-icon>
+      </ng-template>
+    </button>
+
+    <ng-container *ngIf="authService.isLoggedIn()">
+      <div class="profile-container" [matMenuTriggerFor]="profileMenu">
+        <mat-icon matTooltip="Profile" fontIcon="account_circle" class="profile-icon"></mat-icon>
+        <span class="profile-name">{{ firstName }}</span>
+        <mat-icon class="arrow-icon profile-arrow">expand_more</mat-icon>
+      </div>
+    </ng-container>
+
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item routerLink="/Myaccount">My Account</button>
+      <button mat-menu-item routerLink="/ViewOrders">My Orders</button>
+      <button mat-menu-item (click)="logout()">Logout</button>
+    </mat-menu>
+
+    <ng-container *ngIf="authService.isLoggedIn(); else showLogin"></ng-container>
+    <ng-template #showLogin>
+      <button class="login-button" type="button" mat-button (click)="login()">Login</button>
+    </ng-template>
+  </div>
+</mat-toolbar>
+
+<app-top-navbar *ngIf="isMobile"></app-top-navbar>
+<app-bottom-navbar *ngIf="isMobile"></app-bottom-navbar>

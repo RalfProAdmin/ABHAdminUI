@@ -1,0 +1,10 @@
+
+<div class="category-menu">
+    <h2 class="category-heading">Categories</h2> <!-- Added heading here -->
+    
+    <div *ngFor="let category of categories" class="category-item">
+      <a [routerLink]="['/productsbycategories', getRouterLink(category.categoryName), category.categoryId]" class="category-link">
+        {{ category.categoryName }}
+      </a>
+    </div>
+  </div>

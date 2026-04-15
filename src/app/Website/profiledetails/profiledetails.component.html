@@ -1,0 +1,25 @@
+<div *ngIf="!showEditAccountPage">
+  <div class="header">
+    <h2>Profile Details</h2>
+    <h3 class="edit" (click)="showEditAccount()">(Edit)</h3>
+  </div>
+  <ng-container>
+    <div class="row">
+      <div class="col-md-4" *ngFor="let address of addresses">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title class="name">{{ address.firstName }} {{ address.lastName }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="p-details">
+            <p><i class="fa-regular fa-envelope"></i> {{ address.email }}</p>
+            <p><i class="fas fa-phone"></i> {{ address.mobileNumber }}</p> 
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<ng-container *ngIf="showEditAccountPage">
+  <app-edit-account></app-edit-account>
+</ng-container>

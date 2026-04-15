@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <div class="row">
+        <div class="col-md-6">
+          <h1>Product List</h1>
+        </div>
+        <div class="col-md-6 text-end">
+          <button class="btn btn-sm btn-success" (click)="openProductModal()">Add New Product</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped table-responsive">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Image</th>
+            <th scope="col">Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="filteredProductsList?.length !== 0; else noProducts">
+            <tr *ngFor="let product of filteredProductsList; let i = index">
+              <th scope="row">{{ i + 1 }}</th>
+              <td>
+                <img [src]="product.imageUrl" alt="Product Image" class="img-thumbnail" style="max-width: 100px;">
+              </td>
+              <td>{{ product.productName }}</td>
+              <td>{{ product.price | currency:'INR':'symbol':'1.2-2' }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm me-2" (click)="onEdit(product)">Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="onDelete(product)">Delete</button>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+      <ng-template #noProducts>
+        <div class="col-md-12 text-center">
+          <h4 class="text-primary my-5">No Products Available</h4>
+        </div>
+      </ng-template>
+      <mat-paginator [length]="totalProducts"
+                     [pageSize]="pageSize"
+                     [pageIndex]="pageIndex"
+                     [pageSizeOptions]="[3,5, 10, 25]"
+                     (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+  </div>
+</div>

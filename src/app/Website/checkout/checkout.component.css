@@ -1,0 +1,117 @@
+.container, .checkout-container {
+  max-width: 1200px;
+  margin: auto;
+  margin-top: 80px;
+}
+
+.checkout-container {
+  width: 100%;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h3 {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: large;
+}
+
+.address-card {
+  margin-bottom: 10px; /* Increase bottom margin for better separation */
+  padding: 15px 10px; /* Add padding to increase card size */
+  border-radius: 15px; /* Increase border radius for rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add box shadow for depth */
+  transition: box-shadow 0.3s ease; /* Add transition for hover effect */
+}
+
+.ad-card{
+    margin-right: 150px;
+}
+
+.address-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Increase box shadow on hover */
+}
+
+
+.edit-icon {
+  position: absolute;
+  top: 10px;
+  right: 25px;
+}
+
+.payment-method {
+  font-size: 18px;
+}
+
+h4 {
+  text-align: center;
+}
+
+.order-summary .cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item-details {
+  display: flex;
+  align-items: center;
+}
+
+.item-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.item-description {
+  flex-grow: 1;
+}
+
+.item-subtotal {
+  font-weight: bold;
+  text-align: right;
+}
+
+.total-amount {
+  text-align: right;
+  font-size: 18px;
+  font-weight: lighter;
+  margin-top: 20px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.new-address{
+  color: blue;
+  margin-left: 22px;
+  margin-top: 20px;
+  cursor: pointer;
+
+}
+
+.new-address i {
+  margin-right: 15px; /* Adjust this value as needed */
+}

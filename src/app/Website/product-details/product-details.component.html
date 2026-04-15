@@ -1,0 +1,63 @@
+<div class="container">
+  <div class="card-header">
+    <div class="row">
+      <div class="col-md-6">
+        <h1>Product Details</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="row product-container">
+    <!-- Product Image Section -->
+    <div class="col-md-6">
+      <div class="product-image">
+        <img [src]="product.imageUrl" alt="Product Image" class="fixed-size-image">
+      </div>
+    </div>
+
+    <!-- Product Details Section -->
+     
+    <div class="col-md-6">
+      <div class="product-details">
+        <h2>{{ product.productName }}</h2>
+        <h3>Price: {{ product.price | currency:'INR':'symbol':'1.2-2' }}</h3>
+        <p class="offer-text">You Save: {{ product.offer }}</p>
+        <a class="tax-info">(inclusive of all taxes)</a>
+
+        <div class="quantity-controls-container">
+          <ng-container *ngIf="product.quantity > 0; else addToCartButton">
+            <div class="quantity-controls">
+              <button mat-icon-button color="primary" (click)="decreaseQuantity(product)">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span class="quantity">{{ product.quantity }}</span>
+              <button mat-icon-button color="primary" (click)="increaseQuantity(product, product.availability)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          </ng-container>
+          <ng-template #addToCartButton>
+            <button class="addtocart" mat-raised-button (click)="addToCart(product)">
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to Cart
+            </button>
+            <button class="wishlist" mat-raised-button (click)="toggleWishlist(product)">
+              <mat-icon>{{ product.isInWishlist ? 'done' : 'favorite_border' }}</mat-icon>
+              {{ product.isInWishlist ? 'Added to Wishlist' : 'Wishlist' }}
+            </button>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="fresho">{{ product.productName }}</h1>
+
+  <div class="aboutproduct">
+    <h2 (click)="showAbout = !showAbout">About the Product <span>{{ showAbout ? '-' : '+' }}</span></h2>
+    <p *ngIf="showAbout">{{ product.description }}</p>
+    <hr>
+    <h2 (click)="showBenefits = !showBenefits">Benefits <span>{{ showBenefits ? '-' : '+' }}</span></h2>
+    <p *ngIf="showBenefits">{{ product.benefits }}</p>
+  </div>
+</div>

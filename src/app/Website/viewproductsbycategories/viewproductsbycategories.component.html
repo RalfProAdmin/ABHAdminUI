@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="row mt-3">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h1>Product List</h1>
+          <div class="sort">
+            <label for="sortOptions">Sort by :</label>
+            <select id="sortOptions" [(ngModel)]="selectedSortOption" (change)="sortProducts()">
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <ng-container *ngIf="products.length > 0; else noProducts">
+              <div class="row flex-container">
+                <ng-container *ngFor="let product of products">
+                  <div class="product-item mb-3">
+                    <div class="card product-card">
+                      <div class="product-image-container" (click)="navigateToProductDetails(product)">
+                        <div class="offer-tag" *ngIf="product.offer">{{ product.offer }}</div>
+                        <img class="card-img-top prod-img" [src]="product.imageUrl" alt="Product Image">
+                      </div>
+                      <div class="card-body">
+                        <h3 class="card-title" [title]="product.productName" (click)="navigateToProductDetails(product)">{{ product.productName }}</h3>
+                        <h4 class="cost-title">{{ product.price | currency:'INR':'symbol':'1.2-2' }}</h4>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+            <ng-template #noProducts>
+              <p>No products found in this category.</p>
+            </ng-template>
+            
+            <ng-template #noProducts>
+              <div class="col-md-12 text-center">
+                <h4 class="text-secondary my-5">No products found for the category "{{ categoryName }}"</h4>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

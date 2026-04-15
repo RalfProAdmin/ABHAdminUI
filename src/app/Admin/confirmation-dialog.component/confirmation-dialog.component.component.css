@@ -1,0 +1,14 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  mat-dialog-content {
+    flex: 1;
+  }
+  
+  mat-dialog-actions {
+    margin-top: auto; /* Pushes the actions to the bottom */
+  }
+  

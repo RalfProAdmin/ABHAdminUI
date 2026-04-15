@@ -1,0 +1,77 @@
+<mat-drawer-container class="example-container">
+  <mat-drawer mode="side" opened>
+    <div class="head-settings">
+      <span>My Account</span>
+    </div>
+    <mat-nav-list>
+      <a mat-list-item [class.selected]="selectedMenuItem === 'dashboard'" (click)="profiledetails()">
+        <div class="sett-icons">
+          <mat-icon class="mat-icon">dashboard</mat-icon>
+          <div class="menu-text">Personal Details</div>
+        </div>
+      </a>
+      <!-- <mat-list> -->
+        <a mat-list-item [class.selected]="selectedMenuItem === 'editAccount'" (click)="showEditAccount()">
+          <div class="sett-icons">
+            <div class="submenu-text">Edit Profile</div>
+          </div>
+        </a>
+        <a mat-list-item [class.selected]="selectedMenuItem === 'deliveryaddress'" (click)="showDeliveryAddress()">
+          <div class="sett-icons">
+            <div class="submenu-text">Delivery Address</div>
+          </div>
+        </a>
+      <!-- </mat-list> -->
+      <!-- <a mat-list-item [class.selected]="selectedMenuItem === 'products'">
+        <div class="sett-icons">
+          <mat-icon class="mat-icon">inventory</mat-icon>
+          <div class="menu-text">Shop Form</div>
+        </div>
+      </a>
+      <mat-list>
+        <a mat-list-item [class.selected]="selectedMenuItem === 'pastorders'">
+          <div class="sett-icons">
+            <div class="submenu-text">Past Orders</div>
+          </div>
+        </a>
+      </mat-list> -->
+      <a mat-list-item [class.selected]="selectedMenuItem === 'orders'" (click)="selectedMenuItem = 'myorders'">
+        <div class="sett-icons">
+          <mat-icon class="mat-icon">shopping_cart</mat-icon>
+          <div class="menu-text">My Orders</div>
+        </div>
+      </a>
+      <a mat-list-item [class.selected]="selectedMenuItem === 'customerservice'" (click)="selectedMenuItem = 'customerservice'">
+        <div class="sett-icons">
+          <mat-icon class="mat-icon">people</mat-icon>
+          <div class="menu-text">Customer Service</div>
+        </div>
+      </a>
+      <a mat-list-item>
+        <div class="sett-icons">
+          <mat-icon class="mat-icon">people</mat-icon>
+          <div class="menu-text">Payments</div>
+        </div>
+      </a>
+    </mat-nav-list>
+  </mat-drawer>
+
+
+  <mat-drawer-content style="margin-left: 18%">
+    <ng-container *ngIf="selectedMenuItem === 'editAccount'">
+      <app-edit-account></app-edit-account>
+    </ng-container>
+    <ng-container *ngIf="selectedMenuItem === 'deliveryaddress'">
+      <app-deliveryaddress></app-deliveryaddress>
+    </ng-container>
+    <ng-container *ngIf="selectedMenuItem === 'profiledetails'">
+      <app-profiledetails></app-profiledetails>
+    </ng-container>
+    <ng-container *ngIf="selectedMenuItem === 'customerservice'">
+      <app-customerservice></app-customerservice>
+    </ng-container>
+    <ng-container *ngIf="selectedMenuItem === 'myorders'">
+      <app-orders></app-orders>
+    </ng-container>
+  </mat-drawer-content>
+</mat-drawer-container>

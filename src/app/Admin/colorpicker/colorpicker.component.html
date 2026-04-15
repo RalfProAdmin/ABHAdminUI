@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="color-picker-container">
+    <label for="color-picker">Change Theme: </label>
+    <input 
+      type="color" 
+      [(ngModel)]="selectedColor" 
+      [style.background]="selectedColor" 
+      (input)="onColorChange($event)" />
+  </div>
+
+  <div class="actions-container">
+    <button mat-raised-button color="primary" (click)="saveColor()">Save</button>
+  </div>
+</div>

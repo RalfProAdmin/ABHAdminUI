@@ -1,0 +1,14 @@
+.card-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  
+  img.img-thumbnail {
+    object-fit: cover;
+    height: 60px;
+  }
+  
+  .table th, .table td {
+    vertical-align: middle;
+  }
